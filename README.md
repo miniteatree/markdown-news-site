@@ -2,6 +2,10 @@
 
 Static news/content website built with Astro. Write articles in Markdown, build to HTML, and publish with GitHub Pages.
 
+## Content guide
+
+See [READ.md](./READ.md) for step-by-step instructions on adding new Markdown content.
+
 ## Local preview
 
 ```bash
