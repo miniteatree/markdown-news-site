@@ -6,6 +6,32 @@ Static news/content website built with Astro. Write articles in Markdown, build 
 
 See [READ.md](./READ.md) for step-by-step instructions on adding new Markdown content.
 
+## Folder rule for news
+
+News posts must be stored by year and month:
+
+```text
+src/content/news/YYYY/MM/YYYY-MM-DD-post-slug.md
+```
+
+Example:
+
+```text
+src/content/news/2026/05/2026-05-07-company-update.md
+```
+
+This keeps the content folder manageable after months or years of daily posts.
+
+## Homepage rule
+
+The homepage is designed for long-term use:
+
+- show only the latest 12 posts as cards
+- show older posts in a compact archive grouped by year and month
+- do not list every article as one long feed
+
+This avoids a huge homepage after 1–2 years of daily news.
+
 ## Local preview
 
 ```bash
@@ -16,7 +42,7 @@ Open the local URL shown in terminal.
 
 ## Add a news post
 
-Create a new Markdown file in `src/content/news/`, for example:
+Create a new Markdown file under the correct year/month folder:
 
 ```md
 ---
@@ -29,7 +55,17 @@ tags: ["company", "update"]
 Write the full content here.
 ```
 
-The filename becomes the browser URL: `src/content/news/my-post.md` becomes `/news/my-post/`.
+The folder path becomes part of the browser URL:
+
+```text
+src/content/news/2026/05/2026-05-07-company-update.md
+```
+
+becomes:
+
+```text
+/news/2026/05/2026-05-07-company-update/
+```
 
 ## Build HTML
 

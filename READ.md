@@ -6,23 +6,43 @@ This site reads news/content from Markdown files inside:
 src/content/news/
 ```
 
-## 1. Create a new Markdown file
+## 1. Use year/month folders
 
-Use a clear filename. The filename becomes the browser URL.
+Always place news posts under this structure:
+
+```bash
+src/content/news/YYYY/MM/
+```
 
 Example:
 
 ```bash
-src/content/news/2026-05-08-company-update.md
+src/content/news/2026/05/2026-05-08-company-update.md
+```
+
+This keeps daily news organized after 1–2 years of posts.
+
+## 2. Use a date-based filename
+
+Recommended filename format:
+
+```text
+YYYY-MM-DD-short-title.md
+```
+
+Example:
+
+```bash
+src/content/news/2026/05/2026-05-08-company-update.md
 ```
 
 This will be available at:
 
 ```text
-/news/2026-05-08-company-update/
+/news/2026/05/2026-05-08-company-update/
 ```
 
-## 2. Add frontmatter at the top
+## 3. Add frontmatter at the top
 
 Every post should start with this block:
 
@@ -35,7 +55,7 @@ tags: ["news", "company"]
 ---
 ```
 
-## 3. Write the content below
+## 4. Write the content below
 
 Example full file:
 
@@ -56,7 +76,18 @@ We are happy to announce our new product.
 - Point three
 ```
 
-## 4. Preview locally
+## 5. Homepage and archive behavior
+
+The homepage automatically:
+
+- scans all Markdown files under `src/content/news/**/*.md`
+- sorts posts by `publishedAt`, newest first
+- shows the latest 12 posts as cards
+- groups all posts by year and month in the archive section
+
+Do not manually add links to the homepage for every day.
+
+## 6. Preview locally
 
 ```bash
 npm run dev
@@ -64,7 +95,7 @@ npm run dev
 
 Open the browser URL shown in the terminal.
 
-## 5. Build HTML
+## 7. Build HTML
 
 ```bash
 npm run build
@@ -76,7 +107,7 @@ The generated static HTML is inside:
 dist/
 ```
 
-## 6. Publish to GitHub Pages
+## 8. Publish to GitHub Pages
 
 After editing or adding Markdown files:
 

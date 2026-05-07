@@ -14,7 +14,7 @@ a:hover { text-decoration: underline; }
 .site-description { margin: 0; color: #5f687a; font-size: 1.1rem; }
 .news-list { display: grid; gap: 18px; padding: 0; list-style: none; }
 .news-card { background: white; border: 1px solid #e6e8f0; border-radius: 18px; padding: 22px; box-shadow: 0 10px 30px rgb(20 24 39 / 6%); }
-.news-card h2 { margin: 0 0 8px; font-size: 1.35rem; }
+.news-card h3 { margin: 0 0 8px; font-size: 1.35rem; }
 .meta { color: #70798b; font-size: 0.92rem; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .tag { background: #edf1ff; color: #2457d6; padding: 4px 10px; border-radius: 999px; font-size: 0.82rem; }
@@ -22,3 +22,18 @@ a:hover { text-decoration: underline; }
 .article h1 { margin-top: 0; letter-spacing: -0.04em; }
 .article :where(p, li) { line-height: 1.72; }
 .back-link { display: inline-block; margin-bottom: 24px; }
+
+.section-heading { margin: 44px 0 18px; }
+.section-heading h2 { margin: 0 0 6px; font-size: 1.65rem; letter-spacing: -0.03em; }
+.section-heading p { margin: 0; color: #5f687a; }
+.archive { margin-top: 52px; }
+.archive-year { margin-top: 24px; }
+.archive-year h3 { font-size: 1.35rem; margin: 0 0 12px; }
+.archive-month { background: white; border: 1px solid #e6e8f0; border-radius: 16px; margin-bottom: 12px; padding: 14px 18px; box-shadow: 0 10px 30px rgb(20 24 39 / 4%); }
+.archive-month summary { cursor: pointer; font-weight: 700; }
+.archive-month ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.archive-month li { display: grid; gap: 4px; }
+.archive-month time { color: #70798b; font-size: 0.9rem; }
+@media (min-width: 720px) {
+  .archive-month li { grid-template-columns: 180px 1fr; align-items: baseline; }
+}

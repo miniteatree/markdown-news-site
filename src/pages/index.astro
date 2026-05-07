@@ -1,12 +1,34 @@
 ---
 import '../styles/global.css';
 
-const posts = Object.values(import.meta.glob('../content/news/*.md', { eager: true }))
-  .map((post: any) => ({
-    ...post.frontmatter,
-    slug: post.file.split('/').pop()?.replace(/\.md$/, ''),
-  }))
-  .sort((a: any, b: any) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+const allPosts = Object.values(import.meta.glob('../content/news/**/*.md', { eager: true }))
+  .map((post: any) => {
+    const relativePath = post.file.split('/content/news/').pop()?.replace(/\.md$/, '') ?? '';
+    const date = new Date(post.frontmatter.publishedAt);
+
+    return {
+      ...post.frontmatter,
+      slug: relativePath,
+      date,
+      year: date.getFullYear().toString(),
+      month: String(date.getMonth() + 1).padStart(2, '0'),
+      monthName: date.toLocaleDateString('en-MY', { month: 'long' }),
+      displayDate: date.toLocaleDateString('en-MY', { year: 'numeric', month: 'long', day: 'numeric' }),
+    };
+  })
+  .sort((a: any, b: any) => b.date.getTime() - a.date.getTime());
+
+const latestPosts = allPosts.slice(0, 12);
+const archive = allPosts.reduce((years: Record<string, Record<string, any[]>>, post: any) => {
+  years[post.year] ??= {};
+  years[post.year][post.month] ??= [];
+  years[post.year][post.month].push(post);
+  return years;
+}, {});
+
+const sortedYears = Object.keys(archive).sort((a, b) => Number(b) - Number(a));
+const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const newsUrl = (slug: string) => `${baseUrl}news/${slug}/`;
 ---
 
 <html lang="en">
@@ -24,20 +46,53 @@ const posts = Object.values(import.meta.glob('../content/news/*.md', { eager: tr
         <p class="site-description">Update content with Markdown. Publish as static HTML on GitHub Pages.</p>
       </header>
 
-      <ul class="news-list">
-        {posts.map((post: any) => (
-          <li class="news-card">
-            <p class="meta">{new Date(post.publishedAt).toLocaleDateString('en-MY', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
-            <h2><a href={`./news/${post.slug}/`}>{post.title}</a></h2>
-            {post.description && <p>{post.description}</p>}
-            {post.tags?.length > 0 && (
-              <div class="tags">
-                {post.tags.map((tag: string) => <span class="tag">{tag}</span>)}
-              </div>
-            )}
-          </li>
+      <section aria-labelledby="latest-news">
+        <div class="section-heading">
+          <h2 id="latest-news">Latest news</h2>
+          <p>Showing the latest {latestPosts.length} posts. Older posts stay organized in the archive below.</p>
+        </div>
+
+        <ul class="news-list">
+          {latestPosts.map((post: any) => (
+            <li class="news-card">
+              <p class="meta">{post.displayDate}</p>
+              <h3><a href={newsUrl(post.slug)}>{post.title}</a></h3>
+              {post.description && <p>{post.description}</p>}
+              {post.tags?.length > 0 && (
+                <div class="tags">
+                  {post.tags.map((tag: string) => <span class="tag">{tag}</span>)}
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="archive" aria-labelledby="news-archive">
+        <div class="section-heading">
+          <h2 id="news-archive">News archive</h2>
+          <p>Browse day by day without turning the homepage into one long feed.</p>
+        </div>
+
+        {sortedYears.map((year) => (
+          <section class="archive-year">
+            <h3>{year}</h3>
+            {Object.keys(archive[year]).sort((a, b) => Number(b) - Number(a)).map((month) => (
+              <details class="archive-month" open={year === sortedYears[0]}>
+                <summary>{archive[year][month][0].monthName}</summary>
+                <ul>
+                  {archive[year][month].map((post: any) => (
+                    <li>
+                      <time datetime={post.publishedAt}>{post.displayDate}</time>
+                      <a href={newsUrl(post.slug)}>{post.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </section>
         ))}
-      </ul>
+      </section>
     </main>
   </body>
 </html>
