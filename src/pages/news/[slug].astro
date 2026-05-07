@@ -1,0 +1,36 @@
+---
+import '../../styles/global.css';
+
+export async function getStaticPaths() {
+  const posts = Object.values(import.meta.glob('../../content/news/*.md', { eager: true }));
+
+  return posts.map((post: any) => ({
+    params: { slug: post.file.split('/').pop()?.replace(/\.md$/, '') },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const Content = post.default;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{post.frontmatter.title} | Markdown News</title>
+    <meta name="description" content={post.frontmatter.description ?? post.frontmatter.title} />
+  </head>
+  <body>
+    <main>
+      <a class="back-link" href="../../">← Back to all news</a>
+      <article class="article">
+        <p class="meta">{new Date(post.frontmatter.publishedAt).toLocaleDateString('en-MY', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+        <h1>{post.frontmatter.title}</h1>
+        {post.frontmatter.description && <p>{post.frontmatter.description}</p>}
+        <Content />
+      </article>
+    </main>
+  </body>
+</html>

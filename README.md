@@ -1,43 +1,52 @@
-# Astro Starter Kit: Minimal
+# Markdown News Site
 
-```sh
-npm create astro@latest -- --template minimal
+Static news/content website built with Astro. Write articles in Markdown, build to HTML, and publish with GitHub Pages.
+
+## Local preview
+
+```bash
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Open the local URL shown in terminal.
 
-## 🚀 Project Structure
+## Add a news post
 
-Inside of your Astro project, you'll see the following folders and files:
+Create a new Markdown file in `src/content/news/`, for example:
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```md
+---
+title: "My News Title"
+description: "Short summary shown on the home page."
+publishedAt: "2026-05-07"
+tags: ["company", "update"]
+---
+
+Write the full content here.
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+The filename becomes the browser URL: `src/content/news/my-post.md` becomes `/news/my-post/`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Build HTML
 
-Any static assets, like images, can be placed in the `public/` directory.
+```bash
+npm run build
+```
 
-## 🧞 Commands
+Generated HTML is in `dist/`.
 
-All commands are run from the root of the project, from a terminal:
+## Publish on GitHub Pages
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+1. Create an empty GitHub repository.
+2. Push this project to `main`.
+3. In GitHub: Settings → Pages → Source → GitHub Actions.
+4. The included workflow `.github/workflows/deploy.yml` builds and deploys `dist/` automatically.
 
-## 👀 Want to learn more?
+If publishing under a project URL like `https://username.github.io/repo-name/`, update `astro.config.mjs` with:
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+```js
+export default defineConfig({
+  site: 'https://username.github.io',
+  base: '/repo-name',
+});
+```

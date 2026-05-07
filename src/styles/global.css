@@ -1,0 +1,24 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f6f7fb;
+  color: #141827;
+}
+
+body { margin: 0; }
+main { max-width: 860px; margin: 0 auto; padding: 48px 20px 80px; }
+a { color: #2457d6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.site-header { margin-bottom: 40px; }
+.site-title { margin: 0 0 8px; font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -0.05em; }
+.site-description { margin: 0; color: #5f687a; font-size: 1.1rem; }
+.news-list { display: grid; gap: 18px; padding: 0; list-style: none; }
+.news-card { background: white; border: 1px solid #e6e8f0; border-radius: 18px; padding: 22px; box-shadow: 0 10px 30px rgb(20 24 39 / 6%); }
+.news-card h2 { margin: 0 0 8px; font-size: 1.35rem; }
+.meta { color: #70798b; font-size: 0.92rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.tag { background: #edf1ff; color: #2457d6; padding: 4px 10px; border-radius: 999px; font-size: 0.82rem; }
+.article { background: white; border: 1px solid #e6e8f0; border-radius: 18px; padding: clamp(22px, 5vw, 42px); box-shadow: 0 10px 30px rgb(20 24 39 / 6%); }
+.article h1 { margin-top: 0; letter-spacing: -0.04em; }
+.article :where(p, li) { line-height: 1.72; }
+.back-link { display: inline-block; margin-bottom: 24px; }
